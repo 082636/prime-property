@@ -1,0 +1,145 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@theme {
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+
+    --color-primary: #1a1a1a;
+    --color-primary-light: #2a2a2a;
+    --color-primary-lighter: #3a3a3a;
+    --color-gold: #c9a961;
+    --color-gold-light: #dfc48a;
+    --color-gold-dark: #a8853a;
+    --color-red: #b33a3a;
+    --color-red-light: #d45a5a;
+    --color-surface: #ffffff;
+    --color-surface-subtle: #f5f5f5;
+    --color-border: #e5e5e5;
+    --color-muted: #8a8a8a;
+    --color-dark-muted: #6a6a6a;
+    --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.06);
+    --shadow-dropdown: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --shadow-elevated: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    ::selection {
+        background-color: #c9a961;
+        color: #1a1a1a;
+    }
+
+    .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        vertical-align: middle;
+    }
+}
+
+@layer components {
+    .btn-primary {
+        @apply inline-flex items-center justify-center px-5 py-2.5 text-white text-sm font-medium rounded-lg transition-colors duration-200;
+        background-color: var(--color-primary);
+    }
+    .btn-primary:hover {
+        background-color: var(--color-primary-light);
+    }
+
+    .btn-gold {
+        @apply inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold rounded-lg transition-colors duration-200;
+        background-color: var(--color-gold);
+        color: var(--color-primary);
+    }
+    .btn-gold:hover {
+        background-color: var(--color-gold-light);
+    }
+
+    .btn-outline {
+        @apply inline-flex items-center justify-center px-5 py-2.5 text-sm font-medium rounded-lg transition-colors duration-200;
+        border: 1px solid var(--color-border);
+        color: var(--color-primary);
+    }
+    .btn-outline:hover {
+        background-color: var(--color-surface-subtle);
+    }
+
+    .btn-ghost {
+        @apply inline-flex items-center justify-center px-4 py-2 text-sm font-medium rounded-lg transition-colors duration-200;
+        color: var(--color-dark-muted);
+    }
+    .btn-ghost:hover {
+        background-color: var(--color-surface-subtle);
+        color: var(--color-primary);
+    }
+
+    .card {
+        background-color: var(--color-surface);
+        border: 1px solid var(--color-border);
+        border-radius: 0.75rem;
+        box-shadow: var(--shadow-card);
+    }
+
+    .input-field {
+        @apply w-full px-3.5 py-2.5 text-sm rounded-lg transition-colors duration-200;
+        border: 1px solid var(--color-border);
+        background-color: var(--color-surface);
+        color: var(--color-primary);
+    }
+    .input-field::placeholder {
+        color: var(--color-muted);
+    }
+    .input-field:focus {
+        outline: none;
+        border-color: var(--color-gold);
+        box-shadow: 0 0 0 2px rgba(201, 169, 97, 0.15);
+    }
+
+    .select-field {
+        @apply w-full px-3.5 py-2.5 text-sm rounded-lg transition-colors duration-200 appearance-none;
+        border: 1px solid var(--color-border);
+        background-color: var(--color-surface);
+        color: var(--color-primary);
+    }
+    .select-field:focus {
+        outline: none;
+        border-color: var(--color-gold);
+        box-shadow: 0 0 0 2px rgba(201, 169, 97, 0.15);
+    }
+
+    .badge-stock {
+        @apply inline-flex items-center px-2.5 py-0.5 text-xs font-medium rounded-full;
+        background-color: #ecfdf5;
+        color: #065f46;
+    }
+
+    .badge-sold {
+        @apply inline-flex items-center px-2.5 py-0.5 text-xs font-medium rounded-full;
+        background-color: #fef2f2;
+        color: var(--color-red);
+    }
+
+    .badge-gold {
+        @apply inline-flex items-center px-2.5 py-0.5 text-xs font-medium rounded-full;
+        background-color: rgba(201, 169, 97, 0.1);
+        color: var(--color-gold-dark);
+    }
+
+    .label {
+        @apply block text-sm font-medium mb-1.5;
+        color: var(--color-primary);
+    }
+
+    .hero-gradient {
+        background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.6));
+    }
+}
